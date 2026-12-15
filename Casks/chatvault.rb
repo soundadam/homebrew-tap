@@ -1,19 +1,19 @@
 # frozen_string_literal: true
 
-# The release workflow's homebrew job fills in 0.3.0 and the SHA-256 of each
+# The release workflow's homebrew job fills in 0.4.0 and the SHA-256 of each
 # archive and writes the result to Casks/chatvault.rb in soundadam/homebrew-tap.
 cask "chatvault" do
-  version "0.3.0"
+  version "0.4.0"
 
   on_arm do
-    sha256 "13b07e62febbad94d922509cb3796f546d3fb710f911d2a3794048bd4fa48821"
+    sha256 "c82be1b86307603bc17d752d50c3f1b07564300063b713eca3a80e2fba997bb6"
 
     url "https://github.com/soundadam/chatvault/releases/download/v#{version}/chatvault-#{version}-macos-aarch64.tar.gz"
 
     binary "chatvault-#{version}-macos-aarch64/chatvault"
   end
   on_intel do
-    sha256 "97f22f31a209a224f766d63255d67a39fc3c8fea80c1649a271aa2fecea80633"
+    sha256 "e97701d11da449a8ce94b4d953c187cb36015312b9c6e489795bdb4670f2c763"
 
     url "https://github.com/soundadam/chatvault/releases/download/v#{version}/chatvault-#{version}-macos-x86_64.tar.gz"
 
@@ -21,7 +21,7 @@ cask "chatvault" do
   end
 
   name "chatvault"
-  desc "Keep every WeChat message in a local vault with incremental exports"
+  desc "Keep WeChat and QQ messages in a local vault with tiered exports and read-only MCP"
   homepage "https://github.com/soundadam/chatvault"
 
   livecheck do
@@ -30,6 +30,7 @@ cask "chatvault" do
   end
 
   depends_on macos: :monterey
+  depends_on formula: "ffmpeg"
 
   # Ad-hoc signed and not notarized: clear the quarantine bit so Gatekeeper
   # treats it like a file that chatvault update put in place.
@@ -40,8 +41,8 @@ cask "chatvault" do
   caveats <<~EOS
     chatvault is Apache-2.0 licensed.
 
-    It reads the macOS WeChat 4 client's databases, which need their keys
-    imported once: see the README. The vault, with decrypted copies of those
-    databases, is ~/Documents/ChatVault; uninstalling leaves it in place.
+    It reads the macOS WeChat 4 and QQ (NTQQ) clients' local databases, which
+    need their keys extracted or imported once: see the README. The vault is
+    ~/Documents/ChatVault; uninstalling leaves it in place.
   EOS
 end
