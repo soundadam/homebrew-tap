@@ -1,19 +1,19 @@
 # frozen_string_literal: true
 
-# The release workflow's homebrew job fills in 0.4.0 and the SHA-256 of each
+# The release workflow's homebrew job fills in 0.5.0 and the SHA-256 of each
 # archive and writes the result to Casks/chatvault.rb in soundadam/homebrew-tap.
 cask "chatvault" do
-  version "0.4.0"
+  version "0.5.0"
 
   on_arm do
-    sha256 "c82be1b86307603bc17d752d50c3f1b07564300063b713eca3a80e2fba997bb6"
+    sha256 "743adf9b36ff332251b8a07e2df489b648929c9732146a7d5ed90d1fe5da5e20"
 
     url "https://github.com/soundadam/chatvault/releases/download/v#{version}/chatvault-#{version}-macos-aarch64.tar.gz"
 
     binary "chatvault-#{version}-macos-aarch64/chatvault"
   end
   on_intel do
-    sha256 "e97701d11da449a8ce94b4d953c187cb36015312b9c6e489795bdb4670f2c763"
+    sha256 "76ab784c1dc4b4417d6c763e4db26193d0b2dfd389087d07a4208895887b7e78"
 
     url "https://github.com/soundadam/chatvault/releases/download/v#{version}/chatvault-#{version}-macos-x86_64.tar.gz"
 
