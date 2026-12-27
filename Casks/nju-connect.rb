@@ -2,10 +2,10 @@
 
 # release workflow 的 homebrew job 填好版本号与各平台的 SHA-256，写到 soundadam/homebrew-tap 的 Casks/nju-connect.rb
 cask "nju-connect" do
-  version "1.3.0"
+  version "1.4.0"
 
   on_macos do
-    sha256 "b92ba6de607421b11ce8e358232c065b6b8ea1ff4f5d004c8d4241d032fadee2"
+    sha256 "06929d293a71bbc2caf65bf4cd32f748f59820c398ea8925224f798e146b5d9b"
 
     url "https://github.com/soundadam/nju-connect/releases/download/v#{version}/nju-connect-#{version}-macos-universal.zip"
 
@@ -29,7 +29,7 @@ cask "nju-connect" do
   end
   on_linux do
     on_arm do
-      sha256 "ee6774747182f9e1d249eb47fb13ec50927e6a13c025b90021d161198a345ec0"
+      sha256 "782b68a8b3bd7660746cd704e4e4bbedec8ddbd24da589816fa923300cf4d688"
 
       url "https://github.com/soundadam/nju-connect/releases/download/v#{version}/nju-connect-#{version}-linux-aarch64.tar.gz"
 
@@ -37,7 +37,7 @@ cask "nju-connect" do
       binary "nju-connect-#{version}-linux-aarch64/nju-connect-desktop"
     end
     on_intel do
-      sha256 "461e9039ee85733acdece8259b163d3634780188379281c22fe8f4ac6146623b"
+      sha256 "7c1da2a744831b30ac5636b9181f7a2da348d325fb74e4e1531c6a16b13be670"
 
       url "https://github.com/soundadam/nju-connect/releases/download/v#{version}/nju-connect-#{version}-linux-x86_64.tar.gz"
 
